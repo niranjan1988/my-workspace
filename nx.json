@@ -27,5 +27,13 @@
     }
   ],
   "neverConnectToCloud": true,
-  "analytics": true
+  "analytics": true,
+  "targetDefaults": {
+    "build": {
+      "cache": true
+    },
+    "test": {
+      "cache": true
+    }
+  }
 }
