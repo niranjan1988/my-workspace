@@ -1,0 +1,175 @@
+<div class="json-table-container">
+
+  <!-- Table Wrapper -->
+  <div class="table-wrapper">
+    <table class="json-table">
+      <thead>
+        <tr>
+          <th class="expand-header"></th>
+          @for (col of computedColumns(); track col) {
+            <th (click)="toggleSort(col)" class="sortable-header" [class.active-sort]="sortColumn() === col">
+              <div class="header-content">
+                <span>{{ formatHeader(col) }}</span>
+                <span class="sort-indicator">
+                  @if (sortColumn() === col) {
+                    @if (sortDirection() === 'asc') {
+                      <svg class="sort-icon asc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                      </svg>
+                    } @else {
+                      <svg class="sort-icon desc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    }
+                  } @else {
+                    <svg class="sort-icon placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  }
+                </span>
+              </div>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of paginatedData(); track row; let rowIndex = $index) {
+          <tr [class.expanded-row]="expandedRow() === row">
+            <!-- Action / Expand column -->
+            <td class="action-cell">
+              <button 
+                class="row-expand-toggle" 
+                [class.expanded]="expandedRow() === row"
+                (click)="toggleRowExpansion(row)"
+                title="Toggle JSON Details"
+              >
+                <svg class="chevron-right-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </td>
+            
+            <!-- Cells -->
+            @for (col of computedColumns(); track col) {
+              <td (click)="handleCellClick(row, col)">
+                @let cellVal = row[col];
+                <div class="cell-content">
+                  @if (cellVal === null || cellVal === undefined) {
+                    <span class="value-null">-</span>
+                  } @else if (isBoolean(cellVal)) {
+                    <span class="badge-boolean" [class.true-val]="cellVal">
+                      {{ cellVal ? 'Yes' : 'No' }}
+                    </span>
+                  } @else if (isPrimitive(cellVal)) {
+                    <span class="value-primitive">{{ cellVal }}</span>
+                  } @else {
+                    <span class="badge-complex" title="Click to view details">
+                      {{ getComplexTypeLabel(cellVal) }}
+                    </span>
+                  }
+                </div>
+              </td>
+            }
+          </tr>
+          
+          <!-- Expandable details container -->
+          @if (expandedRow() === row) {
+            <tr class="details-row">
+              <td [attr.colspan]="computedColumns().length + 1">
+                <div class="expanded-details-container">
+                  <div class="details-header">
+                    <h4>Row Detail View</h4>
+                    <button class="close-details-btn" (click)="toggleRowExpansion(row)">Hide Details</button>
+                  </div>
+                  <pre class="json-code"><code>{{ formatJson(row) }}</code></pre>
+                </div>
+              </td>
+            </tr>
+          }
+        } @empty {
+          <tr>
+            <td [attr.colspan]="computedColumns().length + 1" class="no-data-cell">
+              <div class="no-data-message">
+                <svg class="no-data-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <p>No records found matching your criteria.</p>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer / Pagination Section -->
+  @if (filteredData().length > 0) {
+    <div class="table-footer-bar">
+      <div class="footer-info">
+        Showing <strong class="accent">{{ rangeStart() }}</strong> to <strong class="accent">{{ rangeEnd() }}</strong> of <strong>{{ filteredData().length }}</strong> items
+      </div>
+      
+      <div class="footer-controls">
+        <!-- Page Size Selector -->
+        <div class="page-size-selector">
+          <span>Show</span>
+          <select [value]="customPageSize()" (change)="onPageSizeChange($event)">
+            <option [value]="5">5</option>
+            <option [value]="10">10</option>
+            <option [value]="25">25</option>
+            <option [value]="50">50</option>
+          </select>
+        </div>
+
+        <!-- Page Buttons -->
+        <div class="pagination-buttons">
+          <button 
+            class="page-nav-btn" 
+            [disabled]="currentPage() === 1" 
+            (click)="setPage(1)"
+            title="First Page"
+          >
+            «
+          </button>
+          <button 
+            class="page-nav-btn" 
+            [disabled]="currentPage() === 1" 
+            (click)="setPage(currentPage() - 1)"
+            title="Previous Page"
+          >
+            ‹
+          </button>
+          
+          @for (p of visiblePages(); track p) {
+            <button 
+              class="page-num-btn" 
+              [class.active]="currentPage() === p"
+              (click)="setPage(p)"
+            >
+              {{ p }}
+            </button>
+          }
+          
+          <button 
+            class="page-nav-btn" 
+            [disabled]="currentPage() === totalPages()" 
+            (click)="setPage(currentPage() + 1)"
+            title="Next Page"
+          >
+            ›
+          </button>
+          <button 
+            class="page-nav-btn" 
+            [disabled]="currentPage() === totalPages()" 
+            (click)="setPage(totalPages())"
+            title="Last Page"
+          >
+            »
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

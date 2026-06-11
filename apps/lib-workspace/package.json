@@ -1,5 +1,5 @@
 {
-  "name": "@my-workspace/lib-workspace",
+  "name": "@my-org/lib",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
