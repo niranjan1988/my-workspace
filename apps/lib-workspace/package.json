@@ -1,10 +1,10 @@
 {
-  "name": "lib-workspace",
+  "name": "@my-workspace/lib-workspace",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build lib",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

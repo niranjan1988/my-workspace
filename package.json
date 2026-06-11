@@ -2,7 +2,9 @@
   "name": "@org/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "build": "nx run-many -t build --parallel=false"
+  },
   "private": true,
   "dependencies": {},
   "devDependencies": {
