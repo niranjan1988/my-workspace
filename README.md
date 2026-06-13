@@ -32,6 +32,11 @@
 10. Create dist files inside common folder by setting same parent folder
     "dest": "../../../../dist/lib"
 
+Notes:
+Paths are the alias names for path names in imports.
+References say the order of dependencies b/w different libraries and projects.
+Nx generates these references automatically.
+
 
 
 

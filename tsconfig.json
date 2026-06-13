@@ -4,10 +4,7 @@
   "files": [],
   "references": [
     {
-      "path": "./apps/my-app"
-    },
-    {
-      "path": "./packages/my-lib"
+      "path": "./apps/*"
     }
   ]
 }
