@@ -1,0 +1,13 @@
+.video-player {
+  display: grid;
+  gap: 0.75rem;
+}
+
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  justify-self: start;
+}

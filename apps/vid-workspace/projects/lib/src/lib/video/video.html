@@ -1,0 +1,17 @@
+<div class="video-player">
+  <video
+    #videoPlayer
+    [src]="src()"
+    (play)="isPlaying.set(true)"
+    (pause)="isPlaying.set(false)"
+    (ended)="isPlaying.set(false)"
+  ></video>
+
+  <button
+    type="button"
+    (click)="togglePlayback()"
+    [attr.aria-label]="isPlaying() ? 'Pause video' : 'Play video'"
+  >
+    {{ isPlaying() ? 'Pause' : 'Play' }}
+  </button>
+</div>
