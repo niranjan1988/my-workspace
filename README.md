@@ -10,7 +10,12 @@
    from the library in same workspace.
 6. To import components from other library with shorthand notation. Place this in each workspace package.json
    "paths": {
-   "@workspace-name/library": ["../lib-workspace/projects/lib/src/public-api.ts"]
+   "@workspace-name/library": ["../lib-workspace/projects/lib/src/public-api.ts"],
+   "@workspace-name/video": ["../vid-workspace/projects/lib/src/public-api.ts"]
+   },
+    when the list grows too big, we can use wild card list
+   "paths": {
+   "@workspace-name/*": ["../*-workspace/projects/lib/src/public-api.ts"]
    },
 7. The components inside other workspaces is imported as @workspace-name/library
   The name of library should be '@workspace-name/library' to avoid naming collisions

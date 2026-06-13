@@ -7,8 +7,7 @@
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
     "paths": {
-      "@my-org/lib": ["../lib-workspace/projects/lib/src/public-api.ts"],
-      "@my-org/vid": ["../vid-workspace/projects/lib/src/public-api.ts"]
+      "@my-org/*": ["../*-workspace/projects/lib/src/public-api.ts"]
     },
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
@@ -16,7 +15,8 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "rootDir": ".."
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
