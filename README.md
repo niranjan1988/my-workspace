@@ -18,6 +18,9 @@
         "cache": true
       }
     }
+8. Import components from other library with symlink
+9. Create dist files inside common folder
+10. Still having separate node modules
 
 
     
